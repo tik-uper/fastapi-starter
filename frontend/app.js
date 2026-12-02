@@ -149,10 +149,7 @@ function renderSummary(summary) {
 }
 
 async function handleCancelParticipant(email) {
-  // TODO (Use Case 3):
-  // 1. Kirim request DELETE ke /api/participants/${encodeURIComponent(email)}
-  // 2. Jika error (misal 400 sudah attended atau 404), tampilkan pesan error via showTableAlert(..., "error").
-  // 3. Jika sukses, refresh tabel & summary, lalu tampilkan notifikasi sukses (termasuk nama peserta waitlist yang naik jika ada!).
+  // TODO (Use Case 3): Implementasi pembatalan peserta
   showTableAlert("Fitur Cancel belum diimplementasikan (Use Case 3).", "error");
 }
 
@@ -180,13 +177,7 @@ resetBtn.addEventListener("click", () => {
 // Form submit listener (Use Case 3)
 addForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-
-  // TODO (Use Case 3):
-  // 1. Ambil nilai dari form (input-name, input-email, input-gender, input-city, input-status).
-  // 2. Kirim request POST ke /api/participants dengan Content-Type: application/json.
-  // 3. Jika error (400 / 409 / 422), tampilkan pesan error dari backend via showFormMessage(..., "error").
-  // 4. Jika sukses (201), tampilkan info status hasil pendaftaran (registered / waitlisted!),
-  //    reset form, lalu refresh tabel & summary tanpa reload halaman.
+  // TODO (Use Case 3): Implementasi tambah peserta baru
   showFormMessage("Form submit belum diimplementasikan (Use Case 3).", "error");
 });
 
