@@ -1,0 +1,65 @@
+[
+  {
+    "id": "A01",
+    "full_name": "Andi Pratama",
+    "email": "andi.pratama@mail.com",
+    "gender": "Pria",
+    "city": "Jakarta",
+    "status": "attended",
+    "registered_at": "10/10/2026 09:00"
+  },
+  {
+    "id": "A02",
+    "full_name": "Siti Rahma",
+    "email": "siti.rahma@mail.com",
+    "gender": null,
+    "city": "jakarta ",
+    "status": "registered",
+    "registered_at": "11/10/2026 14:30"
+  },
+  {
+    "id": "A03",
+    "full_name": "Budi Santoso",
+    "email": "budi.santoso@mail.com",
+    "gender": "Laki-laki",
+    "city": "",
+    "status": "registered",
+    "registered_at": "12/10/2026 10:00"
+  },
+  {
+    "id": "A04",
+    "full_name": "Dewi Lestari",
+    "email": "dewi.lestari@mail.com",
+    "gender": "  PEREMPUAN ",
+    "city": "Surabaya",
+    "status": "attended",
+    "registered_at": "13/10/2026 11:20"
+  },
+  {
+    "id": "A05",
+    "full_name": "Reza Mahendra",
+    "email": "reza.m@mail.com",
+    "gender": "L",
+    "city": "bandung",
+    "status": "registered",
+    "registered_at": "14/10/2026 08:45"
+  },
+  {
+    "id": "A06",
+    "full_name": "Nadia Putri",
+    "email": "nadia.putri@mail.com",
+    "gender": null,
+    "city": "Yogyakarta",
+    "status": "registered",
+    "registered_at": "14/10/2026 15:10"
+  },
+  {
+    "id": "A07",
+    "full_name": "Fajar Nugroho",
+    "email": "fajar.n@mail.com",
+    "gender": "pria",
+    "city": "JAKARTA",
+    "status": "attended",
+    "registered_at": "15/10/2026 09:30"
+  }
+]

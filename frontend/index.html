@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event Participant Analytics Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>Event Participant Dashboard</h1>
+        <p class="subtitle">Multi-Branch ETL, Quota Control &amp; Waitlist Analytics</p>
+      </div>
+      <a class="docs-link" href="/docs" target="_blank" rel="noopener noreferrer">Open API Docs (Swagger)</a>
+    </header>
+
+    <!-- Summary Cards -->
+    <section class="stats-grid" aria-label="Ringkasan Peserta">
+      <div class="stat-card">
+        <span class="stat-label">Total Peserta</span>
+        <strong class="stat-value" id="stat-total">-</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Male</span>
+        <strong class="stat-value text-blue" id="stat-male">-</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Female</span>
+        <strong class="stat-value text-pink" id="stat-female">-</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Unknown</span>
+        <strong class="stat-value text-muted" id="stat-unknown">-</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Waitlisted</span>
+        <strong class="stat-value text-orange" id="stat-waitlisted">-</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Attendance (Aktif)</span>
+        <strong class="stat-value text-green" id="stat-attendance">-</strong>
+      </div>
+    </section>
+
+    <!-- City Breakdown & Quota -->
+    <section class="card">
+      <h2 class="section-title">Kuota &amp; Distribusi per Kota</h2>
+      <div id="city-breakdown" class="city-pills">
+        <span class="muted">Memuat data kota...</span>
+      </div>
+    </section>
+
+    <!-- Main Content: Table + Add Form -->
+    <div class="layout-two-col">
+      <!-- Left: Filter, Sort & Table -->
+      <section class="card">
+        <div class="table-header">
+          <h2 class="section-title">Daftar Peserta</h2>
+          <span class="count-badge" id="table-count">0 peserta</span>
+        </div>
+
+        <div class="filters">
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Cari nama atau email..."
+            aria-label="Cari nama atau email"
+          />
+          <select id="gender-filter" aria-label="Filter gender">
+            <option value="All">Semua Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Unknown">Unknown</option>
+          </select>
+          <select id="sort-select" aria-label="Urutkan">
+            <option value="registered_at:asc">Daftar Terlama</option>
+            <option value="registered_at:desc">Daftar Terbaru</option>
+            <option value="name:asc">Nama (A-Z)</option>
+            <option value="city:asc">Kota (A-Z)</option>
+          </select>
+          <button type="button" id="reset-btn" class="btn-secondary">Reset</button>
+        </div>
+
+        <div id="table-alert" class="alert hidden"></div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama</th>
+                <th>Email</th>
+                <th>Gender</th>
+                <th>Kota</th>
+                <th>Status</th>
+                <th>Terdaftar</th>
+                <th>Sumber</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="participants-tbody">
+              <tr>
+                <td colspan="8" class="empty-cell">Memuat data peserta...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Right: Add Participant Form (Use Case 3) -->
+      <aside class="card">
+        <h2 class="section-title">Tambah Peserta Baru</h2>
+        <p class="helper-text">
+          Kuota aktif: <strong>Jakarta (4)</strong>, <strong>Bandung (3)</strong>, <strong>Surabaya (3)</strong>, kota lain <strong>(2)</strong>. Jika penuh, pendaftar baru otomatis masuk <code>waitlisted</code>.
+        </p>
+
+        <form id="add-participant-form" novalidate>
+          <div class="form-group">
+            <label for="input-name">Nama Lengkap *</label>
+            <input type="text" id="input-name" name="name" placeholder="Contoh: Bagas Saputra" required />
+          </div>
+
+          <div class="form-group">
+            <label for="input-email">Email *</label>
+            <input type="email" id="input-email" name="email" placeholder="Contoh: bagas@mail.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="input-gender">Gender</label>
+            <input type="text" id="input-gender" name="gender" placeholder="Contoh: Pria, cewe, Male, L" />
+          </div>
+
+          <div class="form-group">
+            <label for="input-city">Kota</label>
+            <input type="text" id="input-city" name="city" placeholder="Contoh: jakarta" />
+          </div>
+
+          <div class="form-group">
+            <label for="input-status">Status</label>
+            <select id="input-status" name="status">
+              <option value="registered">Registered</option>
+              <option value="attended">Attended</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-primary">Simpan Peserta</button>
+          <div id="form-message" class="alert hidden" role="alert"></div>
+        </form>
+      </aside>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
